@@ -149,24 +149,6 @@
 
     <!-- Hidden until a session starts; updated as the custom keys are pressed. -->
     <div id="trialArea" class="hidden">
-      <div class="actions">
-        <button type="button" id="resetPhrase" class="secondary">
-          Retry phrase
-        </button>
-        <button type="button" id="finishPhrase" class="primary">
-          Finish phrase
-        </button>
-      </div>
-
-      <div class="actions">
-        <button type="button" id="nextPhrase" class="primary hidden">
-          Next phrase
-        </button>
-        <button type="button" id="stopSession" class="secondary">
-          Stop session
-        </button>
-      </div>
-
       <p id="trialMessage" class="hint" role="status">
         Timer starts when you type.
       </p>
@@ -214,7 +196,11 @@
           <strong id="keyboardSessionProgress">Phrase 1 of 5</strong>
           <span id="keyboardSessionDetails">Standard · Right hand · Off</span>
         </div>
-        <button type="button" id="keyboardStopSession" class="keyboard-stop-session">Stop session</button>
+        <div class="keyboard-session-actions">
+          <button type="button" id="resetPhrase" class="keyboard-stop-session">Retry</button>
+          <button type="button" id="nextPhrase" class="keyboard-next-phrase hidden">Next phrase</button>
+          <button type="button" id="keyboardStopSession" class="keyboard-stop-session">Stop</button>
+        </div>
       </div>
       <!-- Keep each prompt beside the actual keys on smaller iPhone screens. -->
       <div id="keyboardPrompt" class="keyboard-prompt hidden">
@@ -258,10 +244,12 @@
     </div>
     <!-- Instructions remain within the gray keyboard dock, below the keys. -->
     <p class="keyboard-help">
-      Tap return, the blue send arrow, or Finish phrase to complete a phrase.
-      On a computer, letters, Space, Backspace, Enter, and punctuation also
-      work from the physical keyboard. Reach estimates are approximate.
-      Trial data stays in your browser unless you export it.
+      Use the blue send arrow or return to finish the current phrase.
+      Tap Next phrase to continue, Retry to restart the current phrase and
+      its timer, or Stop to end the session. On a computer, letters, Space,
+      Backspace, Enter, and punctuation work from the physical keyboard.
+      Reach estimates are approximate. Trial data stays in your browser
+      unless you export it.
     </p>
   </section>
 
