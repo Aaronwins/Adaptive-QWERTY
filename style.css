@@ -1050,3 +1050,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .keyboard-stage > .message-composer.submitted .message-composer-send {
   opacity: .55;
 }
+
+/* Prevent long native autocorrection options from widening the typing panel. */
+.field-row:has(#autocorrectMode) { min-width: 0; }
+.field-row:has(#autocorrectMode) label { flex: 0 0 auto; }
+#autocorrectMode {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+@media (max-width: 380px) {
+  .field-row:has(#autocorrectMode) {
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .field-row:has(#autocorrectMode) label { flex-basis: 100%; }
+}
