@@ -711,6 +711,22 @@ function levenshteinDistance(a, b) {
 // ------------------------------
 
 function resetPhrase() {
+  // A submitted phrase may be retracted until the user moves forward.
+  // Remove its saved observation before clearing the typing controls.
+  if (session && phraseRecorded) {
+    const last = completedTrials[completedTrials.length - 1];
+    if (last && last.phraseNumber === session.index + 1) {
+      completedTrials.pop();
+      if (completedTrials.length) {
+        archiveCurrentSession();
+      } else {
+        savedSessions = savedSessions.filter(item => item.id !== session.id);
+        saveHistory();
+        renderHistory();
+      }
+    }
+  }
+
   window.clearInterval(timerId);
 
   typedText = "";
@@ -727,6 +743,7 @@ function resetPhrase() {
 
   $("errorValue").textContent = "0.0";
   $("nextPhrase").classList.add("hidden");
+  $("nextPhrase").textContent = "Next phrase";
   $("resetPhrase").classList.remove("hidden");
   $("resetPhrase").disabled = false;
 
@@ -742,6 +759,7 @@ function renderTrial() {
   // Show a blinking caret only while a phrase is available for typing.
   // This is visual feedback; it does not create a native text input.
   $("messageComposer").classList.toggle("typing-active", Boolean(session) && !phraseRecorded);
+  $("messageComposer").classList.toggle("submitted", Boolean(session) && phraseRecorded);
 
   const seconds = elapsedSeconds();
 
@@ -1108,27 +1126,27 @@ function finishPhrase() {
   $("errorValue").textContent =
     `${error.toFixed(1)}%`;
 
-  $("resetPhrase").disabled = true;
-  $("resetPhrase").classList.add("hidden");
+  // Keep Retry available in case Send/Return was tapped accidentally.
+  // Only moving to the next phrase (or ending the session) confirms it.
+  $("resetPhrase").disabled = false;
+  $("resetPhrase").classList.remove("hidden");
 
-  $("trialMessage").textContent =
-    "Phrase saved. Continue or stop the session.";
-
-  if (session.index + 1 < session.phrases.length) {
-    $("nextPhrase").classList.remove("hidden");
-  } else {
-    stopSession();
-  }
+  const finalPhrase = session.index + 1 >= session.phrases.length;
+  $("nextPhrase").textContent = finalPhrase ? "Finish session" : "Next phrase";
+  $("nextPhrase").classList.remove("hidden");
+  $("trialMessage").textContent = finalPhrase
+    ? "Phrase submitted. Retry or finish the session."
+    : "Phrase submitted. Retry or continue to the next phrase.";
 
   renderTrial();
 }
 
 function nextPhrase() {
-  if (
-    !session ||
-    !phraseRecorded ||
-    session.index + 1 >= session.phrases.length
-  ) return;
+  if (!session || !phraseRecorded) return;
+  if (session.index + 1 >= session.phrases.length) {
+    stopSession();
+    return;
+  }
 
   session.index++;
   loadPhrase();
