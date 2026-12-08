@@ -995,3 +995,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .keyboard-stop-session:focus-visible { outline: 2px solid #1877cf; outline-offset: 2px; }
 .keyboard-stop-session:active { background: #e2eaf2; }
+
+/* Session actions live in the compact header, without altering key sizing. */
+.keyboard-session-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  align-items: center;
+}
+.keyboard-session-actions .keyboard-next-phrase {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  background: #147bce;
+  cursor: pointer;
+}
+.keyboard-session-actions .keyboard-next-phrase.hidden,
+.keyboard-session-actions .keyboard-stop-session.hidden {
+  display: none !important;
+}
+.keyboard-session-actions .keyboard-next-phrase:focus-visible {
+  outline: 2px solid #1877cf;
+  outline-offset: 2px;
+}
+@media (max-width: 370px) {
+  .keyboard-session-actions { gap: 4px; }
+  .keyboard-session-actions .keyboard-stop-session,
+  .keyboard-session-actions .keyboard-next-phrase {
+    padding: 8px 7px;
+    font-size: 11px;
+  }
+  .keyboard-session-info strong { font-size: 13px; }
+  .keyboard-session-info span { font-size: 10px; }
+}
