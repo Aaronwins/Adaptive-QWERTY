@@ -1033,3 +1033,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .keyboard-session-info strong { font-size: 13px; }
   .keyboard-session-info span { font-size: 10px; }
 }
+
+/* Submitted phrase: an iMessage-style sent bubble. Keep the underlying
+ * message and measurements unchanged; Retry restores the editing field. */
+.keyboard-stage > .message-composer.submitted .typed-box {
+  background: #147bce;
+  border-color: #147bce;
+  color: #fff;
+  border-radius: 19px 19px 6px 19px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+}
+.keyboard-stage > .message-composer.submitted .typed-box::before,
+.keyboard-stage > .message-composer.submitted .typed-box::after {
+  display: none;
+}
+.keyboard-stage > .message-composer.submitted .message-composer-send {
+  opacity: .55;
+}
