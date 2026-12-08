@@ -727,7 +727,7 @@ function resetPhrase() {
 
   $("errorValue").textContent = "0.0";
   $("nextPhrase").classList.add("hidden");
-  $("finishPhrase").disabled = false;
+  $("resetPhrase").classList.remove("hidden");
   $("resetPhrase").disabled = false;
 
   $("trialMessage").textContent =
@@ -1104,8 +1104,8 @@ function finishPhrase() {
   $("errorValue").textContent =
     `${error.toFixed(1)}%`;
 
-  $("finishPhrase").disabled = true;
   $("resetPhrase").disabled = true;
+  $("resetPhrase").classList.add("hidden");
 
   $("trialMessage").textContent =
     "Phrase saved. Continue or stop the session.";
@@ -1595,10 +1595,6 @@ function initialize() {
     resetPhrase
   );
 
-  $("finishPhrase").addEventListener(
-    "click",
-    finishPhrase
-  );
   // iMessage-style send shares the same finish action and metrics.
   $("messageSend").addEventListener("click", finishPhrase);
 
@@ -1607,10 +1603,6 @@ function initialize() {
     nextPhrase
   );
 
-  $("stopSession").addEventListener(
-    "click",
-    stopSession
-  );
   $("keyboardStopSession").addEventListener("click", stopSession);
 
   $("exportCsv").addEventListener(
