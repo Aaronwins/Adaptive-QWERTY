@@ -986,6 +986,7 @@ async function startSession() {
   completedTrials = [];
 
   $("trialArea").classList.remove("hidden");
+  $("keyboardSessionBar").classList.remove("hidden");
   $("keyboardPrompt").classList.remove("hidden");
   $("messageComposer").classList.remove("hidden");
   $("resultsPanel").classList.add("hidden");
@@ -1010,6 +1011,13 @@ function loadPhrase() {
 
   $("targetPhrase").textContent =
     session.phrases[session.index];
+  $("keyboardSessionProgress").textContent =
+    `Phrase ${session.index + 1} of ${session.phrases.length}`;
+  $("keyboardSessionDetails").textContent =
+    `${session.mode === "adaptive" ? "Adaptive" : "Standard"} · ` +
+    `${session.hand === "left" ? "Left" : "Right"} hand · ` +
+    `${session.autocorrectMode === "off" ? "Off" :
+       session.autocorrectMode === "spelling" ? "Spelling" : "Hybrid ML"}`;
 
   $("sessionStatus").textContent =
     `${session.mode.toUpperCase()} session · Phrase ` +
@@ -1017,10 +1025,9 @@ function loadPhrase() {
 
   resetPhrase();
 
-  // Scroll to the typing area when a session starts
-  // or when the user moves to the next phrase.
+  // Show the compact session header and target together when typing begins.
   requestAnimationFrame(() => {
-    $("targetPhrase").scrollIntoView({
+    $("keyboardSessionBar").scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
@@ -1131,6 +1138,7 @@ function stopSession() {
   session = null;
 
   $("trialArea").classList.add("hidden");
+  $("keyboardSessionBar").classList.add("hidden");
   $("keyboardPrompt").classList.add("hidden");
   $("messageComposer").classList.add("hidden");
 
@@ -1603,6 +1611,7 @@ function initialize() {
     "click",
     stopSession
   );
+  $("keyboardStopSession").addEventListener("click", stopSession);
 
   $("exportCsv").addEventListener(
     "click",
