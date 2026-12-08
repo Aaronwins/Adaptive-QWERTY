@@ -1025,12 +1025,16 @@ function loadPhrase() {
 
   resetPhrase();
 
-  // Show the compact session header and target together when typing begins.
+  // Anchor the final row of keys near the bottom of the visible screen.
+  // Keyboard help remains below the keys and is available by scrolling down.
   requestAnimationFrame(() => {
-    $("keyboardSessionBar").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    const bottomKeyRow = document.querySelector("#keyboard .special-row");
+    if (bottomKeyRow) {
+      bottomKeyRow.scrollIntoView({
+        behavior: "smooth",
+        block: "end"
+      });
+    }
   });
 }
 
