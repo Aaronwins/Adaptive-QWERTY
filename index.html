@@ -149,9 +149,6 @@
 
     <!-- Hidden until a session starts; updated as the custom keys are pressed. -->
     <div id="trialArea" class="hidden">
-      <p class="field-label phrase-label">Type this phrase</p>
-      <p id="targetPhrase" class="target-phrase"></p>
-
       <div class="actions">
         <button type="button" id="resetPhrase" class="secondary">
           Retry phrase
@@ -211,6 +208,11 @@
     </div>
 
     <div class="keyboard-stage">
+      <!-- Keep each prompt beside the actual keys on smaller iPhone screens. -->
+      <div id="keyboardPrompt" class="keyboard-prompt hidden">
+        <p class="field-label phrase-label">Type this phrase</p>
+        <p id="targetPhrase" class="target-phrase"></p>
+      </div>
       <!-- iMessage-inspired message field, right above the custom keys.
            It is populated exclusively by our keyboard so all trials use
            the same input and metrics; no native keyboard is opened. -->
