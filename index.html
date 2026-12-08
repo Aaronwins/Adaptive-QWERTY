@@ -208,6 +208,14 @@
     </div>
 
     <div class="keyboard-stage">
+      <!-- Session controls stay beside the typing prompt on small screens. -->
+      <div id="keyboardSessionBar" class="keyboard-session-bar hidden" aria-label="Current typing session">
+        <div class="keyboard-session-info">
+          <strong id="keyboardSessionProgress">Phrase 1 of 5</strong>
+          <span id="keyboardSessionDetails">Standard · Right hand · Off</span>
+        </div>
+        <button type="button" id="keyboardStopSession" class="keyboard-stop-session">Stop session</button>
+      </div>
       <!-- Keep each prompt beside the actual keys on smaller iPhone screens. -->
       <div id="keyboardPrompt" class="keyboard-prompt hidden">
         <p class="field-label phrase-label">Type this phrase</p>
