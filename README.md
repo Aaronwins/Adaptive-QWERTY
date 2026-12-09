@@ -154,7 +154,7 @@ The project uses three complementary HCI evaluation methods:
 
 An initial single-participant evaluation collected **40 completed phrase trials** across Standard and Adaptive layouts with dominant and non-dominant hands. Standard averaged **16.92 WPM** compared with **14.89 WPM** for Adaptive. Adaptive had fewer backspaces per phrase (**2.20** versus **3.10**); both recorded **0% final error after corrections**. These descriptive results do not establish general superiority or measured comfort benefits.
 
-### Completed December 8, 2026 follow-up evaluation
+Follow-up evaluation
 
 A **separate** follow-up study collected **40 additional unique phrase trials**, with **five phrases per condition** across Standard/Adaptive × left/right hand × Spelling/Hybrid ML. There were **20 trials per layout**. All 20 Hybrid ML trials recorded `mlModelReady = true`, but **only one ML-specific correction** was logged. Model readiness is not evidence that the model changed every output.
 
