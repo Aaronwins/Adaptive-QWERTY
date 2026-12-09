@@ -14,7 +14,7 @@ This project investigates the tradeoff between thumb reach and key size when per
 
 ## Research Question
 
-Can personalized QWERTY layouts that incorporate thumb length, thumb width, and individual reach calibration improve one-handed typing comfort and accuracy compared with a standard QWERTY layout?
+How does a thumb-measurement and six-point reach-calibrated QWERTY layout compare with Standard QWERTY in typing speed, final error rate, correction behavior, and perceived reachability during one-handed typing?
 
 ## Current Prototype
 
@@ -44,11 +44,11 @@ The current prototype includes:
 - CSV export of saved typing results
 - A mobile-focused interface for testing on smartphones
 
-## Welcome Screen and Keyboard Interaction
+## Final Interface and Keyboard Interaction
 
 The landing screen is rendered using **React 18** loaded from a CDN in `welcome.js`. It uses a restrained blue, green, and neutral palette inspired by messaging interfaces. The preview lets users switch between blue and green message bubbles and Standard/Adaptive widths; these controls are illustrative, not experimental settings. Navigation uses URL fragments (`#home`, `#lab`, `#test`), so the persistent **Home** link in the lab and browser Back/Forward work without clearing locally saved trials. The main experiment remains implemented in ordinary JavaScript (`script.js`) so its calibration, stored trials, and CSV exports continue to work without a migration to a full framework. Angular is not included: using both frameworks for the same small app would increase complexity and bundle size without adding functionality. The welcome page offers a non-interactive keyboard preview with a Standard/Adaptive visual toggle and links into the existing experiment.
 
-The interactive typing keyboard now includes Shift, Backspace, a wide Space key, a text-labeled return key, and a numbers/symbols toggle. The standard letter layout has only three bottom-row keys: 123, space, and return. Punctuation is available on the 123 page. The `#+=` page uses the familiar ten-symbol top row (`[ ] { } # % ^ * + =`) and ten-symbol middle row (`_ \\ | ~ < > € £ ¥ •`), with the period, comma, question mark, exclamation mark and apostrophe on the third row. The asterisk is available on the `#+=` page. A suggestion bar directly above the keys displays available spelling suggestions from the user typed text when spelling correction is enabled; tapping a suggestion replaces the current word. In Off mode, no suggestions are shown. Its colors, spacing and row geometry are inspired by an iPhone keyboard, not an Apple system keyboard. Space is accepted between words but leading and consecutive spaces are ignored; punctuation and accepted Space presses are recorded in new CSV fields `punctuationCount` and `spacePresses`. Return finishes the current phrase. On desktop, typing with a physical keyboard is supported when a session is active and no setup field has focus. The original reach calibration and keyboard resizing logic are preserved.
+The final interactive typing UI places session progress (such as **Phrase 1 of 5**), the selected hand/layout/correction mode, **Retry** and **Stop** controls, a highlighted target-phrase card, and an iMessage-inspired text composer directly above the keyboard. Users submit with the blue Send arrow or Return; a submitted message turns blue. **Next phrase** advances the exercise, and **Finish session** appears at the end. Retry discards the submitted attempt and restarts its timer so that it is not counted twice. The keyboard includes Shift, Backspace, a wide Space key, a text-labeled Return key, and a numbers/symbols toggle. The standard letter layout has only three bottom-row keys: 123, space, and return. Punctuation is available on the 123 page. The `#+=` page uses the familiar ten-symbol top row (`[ ] { } # % ^ * + =`) and ten-symbol middle row (`_ \\ | ~ < > € £ ¥ •`), with the period, comma, question mark, exclamation mark and apostrophe on the third row. The asterisk is available on the `#+=` page. A suggestion bar directly above the keys displays available spelling suggestions from the user typed text when spelling correction is enabled; tapping a suggestion replaces the current word. In Off mode, no suggestions are shown. Its colors, spacing and row geometry are inspired by an iPhone keyboard, not an Apple system keyboard. Space is accepted between words but leading and consecutive spaces are ignored; punctuation and accepted Space presses are recorded in new CSV fields `punctuationCount` and `spacePresses`. Return finishes the current phrase. On desktop, typing with a physical keyboard is supported when a session is active and no setup field has focus. The original reach calibration and keyboard resizing logic are preserved.
 
 React and ReactDOM require network access on initial load. If the React CDN is unavailable, the existing typing lab remains accessible without the welcome screen. No Node build or Python installation is required.
 
@@ -149,7 +149,34 @@ The project uses three complementary HCI evaluation methods:
 
 An initial single-participant evaluation collected **40 completed phrase trials** across Standard and Adaptive layouts with dominant and non-dominant hands. Standard averaged **16.92 WPM** compared with **14.89 WPM** for Adaptive. Adaptive had fewer backspaces per phrase (**2.20** versus **3.10**); both recorded **0% final error after corrections**. These descriptive results do not establish general superiority or measured comfort benefits.
 
-The additional autocorrection conditions and the 1,000 phrase randomized bank make new comparisons possible; they are **features for further evaluation, not evidence that ML improves typing**.
+### Completed December 8, 2026 follow-up evaluation
+
+A **separate** follow-up study collected **40 additional unique phrase trials**, with **five phrases per condition** across Standard/Adaptive × left/right hand × Spelling/Hybrid ML. There were **20 trials per layout**. All 20 Hybrid ML trials recorded `mlModelReady = true`, but **only one ML-specific correction** was logged. Model readiness is not evidence that the model changed every output.
+
+| Outcome (newer correction-enabled trials) | Standard | Adaptive |
+| --- | ---: | ---: |
+| Mean WPM | 20.60 | 18.43 |
+| Mean final error rate | 0.28% | 0.10% |
+| Mean backspaces per phrase | 2.20 | 3.80 |
+| Mean seconds per phrase | 34.17 | 30.10 |
+| Completed phrase trials | 20 | 20 |
+
+**Mean WPM by hand and correction mode (five trials in each cell):**
+
+| Correction mode | Typing hand | Standard | Adaptive |
+| --- | --- | ---: | ---: |
+| Spelling | Right | 15.09 | 17.32 |
+| Spelling | Left | 29.55 | 21.27 |
+| Hybrid ML | Right | 14.92 | 17.04 |
+| Hybrid ML | Left | 22.83 | 18.10 |
+
+Spelling averaged **20.81 WPM** and **0.28% final error**, while Hybrid ML averaged **18.23 WPM** and **0.10% final error** across both layouts. The logs recorded **38 automatic substitutions** in Spelling trials and **31** in Hybrid trials. These counts represent substitutions, not verified successful corrections.
+
+Eight post-condition subjective evaluations (one for each newer condition, rated 1–5) gave Adaptive a higher average **perceived key reach** score (**3.75** vs **3.25** for Standard) and slightly higher **comfort** (**3.25** vs **3.00**). Standard scored higher in **perceived accuracy** (**3.50** vs **3.00**). Hybrid ML received higher **perceived correction usefulness** (**4.00** vs **3.25** for Spelling), despite the single ML-specific logged correction. These are self-reports from the same participant, not independent efficacy evidence.
+
+### Interpretation
+
+The **earlier correction-off baseline** used a different interface and fixed phrases; the **newer correction-enabled trials** used randomized phrase selections. Do not pool the two phases or attribute their differences to keyboard geometry or ML. The follow-up shows Standard was faster **overall**, although Adaptive was faster in the right-hand conditions and received higher perceived reach scores. With **one participant**, only **five phrases per new condition**, and non-matched phrase difficulty across sessions, the analysis is **exploratory and descriptive**; no population-level significance or causal claim is made. The project demonstrates a feasible personalization approach, not a universally faster or more accurate keyboard.
 
 ## Related Work
 
@@ -174,6 +201,10 @@ https://graphics.cs.uh.edu/wp-content/papers/2022/2022-AVI-keyboardComparisonStu
 - Browser storage can be cleared or removed, so CSV export is important for preserving research results.
 - Autocorrection may introduce incorrect substitutions; the ML model may be unavailable or slow on some mobile browsers.
 - The contextual model is not a full sentence-level grammar correction system.
+- The evaluation used one participant; results are exploratory and cannot be generalized to other users.
+- Newer conditions contained only five trials each and used randomized, non-matched phrase sets; no causal advantage of either layout or correction mode is established.
+- Only one logged ML-specific correction occurred in 20 model-ready Hybrid trials; perceived usefulness should not be mistaken for demonstrated contextual-ML effectiveness.
+- The older correction-off baseline and newer correction-enabled trials used different interfaces and phrase procedures and must be reported separately.
 - Randomization prevents repeated phrases within a session, but phrase difficulty and practice effects can still influence performance.
 
 ## Technology Stack
@@ -192,7 +223,7 @@ Angular is **not** used in this project. The main typing experiment uses vanilla
 
 ## Code navigation
 
-The source files include comments explaining the main data flow. Start with `index.html` for the UI sections and control IDs, `style.css` for layout and touch-friendly appearance, `script.js` for calibration/typing/testing/history, and `autocorrect.js` for dictionary indexing and optional pretrained contextual reranking. `AUTOCORRECT.md` documents model-loading behavior and how to interpret the new experiment fields.
+The source files include comments explaining the main data flow. Start with `index.html` for the UI sections and control IDs, `style.css` for layout and touch-friendly appearance, `script.js` for calibration/typing/testing/history, and `autocorrect.js` for dictionary indexing and optional pretrained contextual reranking. `AUTOCORRECT.md` documents model-loading behavior, the correction modes, how to interpret experimental fields, and the newer pilot observations. The final interactive keyboard is defined in `index.html` and styled in `style.css`.
 
 ## Project Structure
 
@@ -203,6 +234,7 @@ Adaptive-QWERTY/
 ├── script.js
 ├── welcome.js
 ├── autocorrect.js
+├── phrases-extra.js
 ├── AUTOCORRECT.md
 └── README.md
 ```
@@ -222,6 +254,10 @@ No build process is required. The React landing screen requires CDN access. The 
 ## Deployment
 
 The project is deployed using Vercel. Changes pushed to the connected GitHub repository are automatically redeployed to the live website.
+
+## Research documentation
+
+The accompanying HCI research article describes the calibration heuristic, GOMS task analysis, Nielsen's ten usability heuristics, the separate 40-trial baseline and 40-trial follow-up, eight subjective ratings, and limitations. The exploratory measurements are summarized above; the original exports are **not included in this repository**. See [AUTOCORRECT.md](AUTOCORRECT.md) for correction-specific validation notes. If citing results, identify the phase (baseline vs follow-up), correction mode, and single-participant design.
 
 ## Author
 
