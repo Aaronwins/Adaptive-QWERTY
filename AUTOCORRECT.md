@@ -9,6 +9,14 @@ The browser downloads the dictionary on first use. The pretrained language model
 
 Spelling correction applies on Space and Finish phrase. Contextual corrections use preceding typed words only, never the target phrase. Model suggestions may be skipped if the user keeps typing before inference completes. Autocorrection can make wrong substitutions.
 
+## Related research materials
+
+- [Final HCI Research Report (PDF)](FinalResearchReport.pdf) — full experimental methodology, evaluation results, and limitations, including interpretation of spelling and Hybrid ML comparisons.
+- [Final Three-Slide Presentation (PPTX)](Adaptive%20Qwerty_The%20One%20Handed%20Tradeoff_FINAL_.pptx) — overview of the research problem, prototype, and principal findings.
+- [README.md](README.md) — full prototype documentation and baseline/follow-up results.
+
+These materials report exploratory single-participant results. The original CSV trial exports are not included in the public repository.
+
 ## Automatic phrase randomization
 
 The phrase bank contains 1,000 unique entries. A new random seed is generated internally every time a session starts; the app shuffles the bank and selects the requested 3, 5, or 10 phrases without repeats within that session. Users do not enter or manage seeds. The generated seed and actual target phrases are retained in the saved trial data for auditability. Randomization can introduce phrase-difficulty differences between conditions, so compare multiple sessions and rotate condition order to reduce practice effects.
