@@ -6,6 +6,11 @@ Adaptive QWERTY is an HCI research prototype that explores whether a personalize
 
 https://adaptiveqwerty.vercel.app/
 
+## Research report and presentation
+
+- [Final HCI Research Report (PDF)](FinalResearchReport.pdf) — full study, methods, GOMS and Nielsen heuristic analyses, results, and limitations.
+- [Final Three-Slide Presentation (PPTX)](Adaptive%20Qwerty_The%20One%20Handed%20Tradeoff_FINAL_.pptx) — research problem, approach, contributions, and evaluation.
+
 ## Project Goal
 
 Standard smartphone QWERTY keyboards generally use the same key arrangement regardless of differences in hand size, thumb reach, and handedness. While shrinking a keyboard may make distant keys easier to reach, it can also make individual keys harder to press accurately.
@@ -236,6 +241,8 @@ Adaptive-QWERTY/
 ├── autocorrect.js
 ├── phrases-extra.js
 ├── AUTOCORRECT.md
+├── FinalResearchReport.pdf
+├── Adaptive Qwerty_The One Handed Tradeoff_FINAL_.pptx
 └── README.md
 ```
 
@@ -257,7 +264,9 @@ The project is deployed using Vercel. Changes pushed to the connected GitHub rep
 
 ## Research documentation
 
-The accompanying HCI research article describes the calibration heuristic, GOMS task analysis, Nielsen's ten usability heuristics, the separate 40-trial baseline and 40-trial follow-up, eight subjective ratings, and limitations. The exploratory measurements are summarized above; the original exports are **not included in this repository**. See [AUTOCORRECT.md](AUTOCORRECT.md) for correction-specific validation notes. If citing results, identify the phase (baseline vs follow-up), correction mode, and single-participant design.
+The [final HCI research report](FinalResearchReport.pdf) documents the reach-calibration heuristic, GOMS task analysis, Nielsen's ten usability heuristics, the separate 40-trial baseline and 40-trial follow-up, eight subjective ratings, and study limitations. The [three-slide research presentation](Adaptive%20Qwerty_The%20One%20Handed%20Tradeoff_FINAL_.pptx) summarizes the problem, approach, contributions, and selected evaluation findings. See [AUTOCORRECT.md](AUTOCORRECT.md) for correction-specific implementation and validation details.
+
+The original experimental CSV exports are **not included in this repository**. The two experimental phases should be reported separately; findings are exploratory and based on a single participant.
 
 ## Author
 
